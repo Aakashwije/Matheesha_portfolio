@@ -74,12 +74,14 @@ const collectionFields: Record<string, FieldConfig[]> = {
     { key: "outlet", label: "Outlet" },
     { key: "date", label: "Date" },
     { key: "summary", label: "Summary", multiline: true },
+    { key: "link", label: "Link (optional)" },
   ],
   mediaArticles: [
     { key: "title", label: "Title" },
     { key: "outlet", label: "Outlet" },
     { key: "date", label: "Date" },
     { key: "summary", label: "Summary", multiline: true },
+    { key: "link", label: "Link (optional)" },
   ],
   achievementsTimeline: [
     { key: "year", label: "Year" },

@@ -11,6 +11,7 @@ type MediaHighlight = {
   outlet: string;
   date: string;
   summary: string;
+  link?: string;
 };
 
 type SectionCopy = {
@@ -40,7 +41,7 @@ export default function Newspaper({
           title={copy.title}
           subtitle={copy.subtitle}
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {items.map((item, index) => (
             <motion.div
               key={item.title}

@@ -122,7 +122,7 @@ export default function LatestUpdate({
                     src={resolveImageSrc(card.image)}
                     alt={card.title}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover object-[50%_30%] transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
                   <CardBadge Icon={Icon} badge={card.badge} />
