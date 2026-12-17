@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Container from "./Container";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ScrollProgress from "./ScrollProgress";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -187,6 +188,7 @@ export default function Navbar({ lang, dict }: { lang: Locale; dict: Dictionary[
           </Link>
         </div>
       </div>
+      <ScrollProgress />
     </header>
   );
 }

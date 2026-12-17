@@ -1,8 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, type Variants } from "framer-motion";
+import { Fragment, type ReactNode } from "react";
 import ScrambleText from "./ScrambleText";
+
+const titleVariants: Variants = {
+  hidden: {},
+  shown: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+
+const wordVariants: Variants = {
+  hidden: { opacity: 0, y: "0.6em", filter: "blur(6px)" },
+  shown: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.45, ease: "easeOut" } },
+};
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -31,9 +41,23 @@ export default function SectionHeading({
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="text-3xl font-semibold text-white md:text-4xl">
-          <ScrambleText text={title} />
-        </h2>
+        <motion.h2
+          variants={titleVariants}
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true }}
+          aria-label={title}
+          className="text-3xl font-semibold text-white md:text-4xl"
+        >
+          {/* Words rise in one after another, each scrambling as it lands. */}
+          {title.split(" ").map((word, index) => (
+            <Fragment key={`${word}-${index}`}>
+              <motion.span variants={wordVariants} aria-hidden="true" className="inline-block">
+                <ScrambleText text={word} />
+              </motion.span>{" "}
+            </Fragment>
+          ))}
+        </motion.h2>
         {subtitle ? (
           <p className="mt-2 max-w-2xl text-base text-slate-300">{subtitle}</p>
         ) : null}
