@@ -332,3 +332,44 @@ html:has(.splash-overlay) body {
     animation: aurora-move 10s ease-in-out infinite;
   }
 }
+
+/* ── Results ticker ── */
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-scroll 45s linear infinite;
+}
+
+.ticker-mask:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-mask {
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+
+  .ticker-mask {
+    overflow-x: auto;
+  }
+}
+
+/* ── Gold shimmer sweep (Latest Achievement) ── */
+.gold-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(250, 204, 21, 0.08) 42%,
+    rgba(255, 236, 153, 0.45) 50%,
+    rgba(250, 204, 21, 0.08) 58%,
+    transparent 70%
+  );
+}

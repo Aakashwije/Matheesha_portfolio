@@ -4,6 +4,8 @@ import LatestUpdate from "@/components/LatestUpdate";
 import Stats from "@/components/Stats";
 import Podium from "@/components/Podium";
 import RankingTracker from "@/components/RankingTracker";
+import ResultsTicker from "@/components/ResultsTicker";
+import SquashBallFlight from "@/components/SquashBallFlight";
 import VideoShowcase from "@/components/VideoShowcase";
 import Newspaper from "@/components/Newspaper";
 import WurthPartnership from "@/components/WurthPartnership";
@@ -31,7 +33,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage).replace(/</g, "\\u003c") }}
       />
+      <SquashBallFlight />
       <Hero content={content.hero} lang={lang} />
+      <ResultsTicker results={tracker.completed} label={dict.tracker.recentResults} />
       <WurthPartnership lang={lang} dict={dict.wurth} />
       <Bio dict={dict.bio} />
       <Stats items={content.stats} copy={content.sectionCopy.homeStats} />

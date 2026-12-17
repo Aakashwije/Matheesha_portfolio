@@ -1,6 +1,7 @@
 import { CalendarDays, Dumbbell, MapPin, Plane, Trophy, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Container from "./Container";
+import { GoldShimmer, MedalDrop } from "./MedalReveal";
 
 type LatestUpdateCard = {
   image?: string;
@@ -34,10 +35,10 @@ function resolveImageSrc(image: string) {
 
 function CardBadge({ Icon, badge }: { Icon: LucideIcon; badge: string }) {
   return (
-    <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-yellow-400/40 bg-black/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-yellow-400 backdrop-blur-sm">
+    <MedalDrop className="absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-yellow-400/40 bg-black/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-yellow-400 backdrop-blur-sm">
       <Icon size={12} />
       {badge}
-    </span>
+    </MedalDrop>
   );
 }
 
@@ -59,10 +60,14 @@ function HighlightPanel({ Icon, badge, title }: { Icon: LucideIcon; badge: strin
         aria-hidden="true"
       />
       <CardBadge Icon={Icon} badge={badge} />
+      <GoldShimmer />
       <div className="relative px-8 text-center">
-        <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-yellow-400/50 bg-yellow-400/10 shadow-[0_0_40px_rgba(250,204,21,0.25)]">
+        <MedalDrop
+          delay={0.1}
+          className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-yellow-400/50 bg-yellow-400/10 shadow-[0_0_40px_rgba(250,204,21,0.25)]"
+        >
           <Icon size={28} className="text-yellow-400" aria-hidden="true" />
-        </span>
+        </MedalDrop>
         <p className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">{headline}</p>
         {subtitle ? (
           <>
@@ -125,6 +130,7 @@ export default function LatestUpdate({
                     className="object-cover object-[50%_30%] transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+                  <GoldShimmer />
                   <CardBadge Icon={Icon} badge={card.badge} />
                 </div>
               ) : (

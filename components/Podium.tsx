@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Container from "./Container";
 import SectionHeading from "./SectionHeading";
+import TiltCard from "./TiltCard";
 import { podiumHighlights } from "@/lib/siteData";
 
 type PodiumHighlight = {
@@ -41,17 +42,17 @@ export default function Podium({
           {items.map((item, index) => (
             <motion.div
               key={item.title}
-              whileHover={{ y: -6 }}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="rounded-2xl border border-yellow-400/40 bg-white/5 p-6 shadow-lg shadow-black/30"
             >
-              <p className="text-sm uppercase tracking-[0.2em] text-yellow-400">
-                {item.title}
-              </p>
-              <p className="mt-3 text-base text-slate-200">{item.detail}</p>
+              <TiltCard className="rounded-2xl border border-yellow-400/40 bg-white/5 p-6 shadow-lg shadow-black/30">
+                <p className="text-sm uppercase tracking-[0.2em] text-yellow-400">
+                  {item.title}
+                </p>
+                <p className="mt-3 text-base text-slate-200">{item.detail}</p>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

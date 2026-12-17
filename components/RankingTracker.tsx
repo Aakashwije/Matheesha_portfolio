@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, type Variants } from "framer-motion";
 import { CalendarDays, MapPin, Trophy } from "lucide-react";
 import { useMemo, useState } from "react";
 import Container from "./Container";
@@ -34,6 +35,22 @@ const W = 320;
 const H = 132;
 const PAD = { top: 16, right: 40, bottom: 24, left: 28 };
 
+// The line draws in over DRAW seconds; each point pops in as the line reaches it.
+const DRAW = 1.4;
+const lineVariants: Variants = {
+  hidden: { pathLength: 0 },
+  shown: { pathLength: 1, transition: { duration: DRAW, ease: "easeInOut" } },
+};
+const pointVariants: Variants = {
+  hidden: { scale: 0, opacity: 0 },
+  shown: (at: number) => ({
+    scale: 1,
+    opacity: 1,
+    transition: { delay: at * DRAW, type: "spring", stiffness: 400, damping: 14 },
+  }),
+};
+const popOrigin = { transformBox: "fill-box", transformOrigin: "center" } as const;
+
 function RankChart({ points, lang, dict }: { points: RankingPoint[]; lang: Locale; dict: Dictionary["tracker"] }) {
   const [hover, setHover] = useState<number | null>(null);
 
@@ -59,12 +76,17 @@ function RankChart({ points, lang, dict }: { points: RankingPoint[]; lang: Local
 
   const { coords, ticks, y } = geometry;
   const path = coords.map((c, i) => `${i ? "L" : "M"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+  const first = coords[0];
   const last = coords.at(-1)!;
+  const progressAt = (i: number) => (coords.length > 1 ? i / (coords.length - 1) : 1);
   const active = hover === null ? null : coords[hover];
 
   return (
     <div className="relative">
-      <svg
+      <motion.svg
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.6 }}
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full overflow-visible"
         role="img"
@@ -89,7 +111,15 @@ function RankChart({ points, lang, dict }: { points: RankingPoint[]; lang: Local
         ) : null}
 
         {coords.length > 1 ? (
-          <path d={path} fill="none" stroke="#facc15" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+          <motion.path
+            d={path}
+            variants={lineVariants}
+            fill="none"
+            stroke="#facc15"
+            strokeWidth={2}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
         ) : null}
 
         {active ? (
@@ -98,7 +128,17 @@ function RankChart({ points, lang, dict }: { points: RankingPoint[]; lang: Local
 
         {coords.map((c, i) => (
           <g key={c.point.id}>
-            <circle cx={c.x} cy={c.y} r={i === hover ? 6 : 4} fill="#facc15" stroke="#0b0e17" strokeWidth={2} />
+            <motion.circle
+              cx={c.x}
+              cy={c.y}
+              r={i === hover ? 6 : 4}
+              variants={pointVariants}
+              custom={progressAt(i)}
+              style={popOrigin}
+              fill="#facc15"
+              stroke="#0b0e17"
+              strokeWidth={2}
+            />
             {/* Hit target larger than the mark. */}
             <circle
               cx={c.x}
@@ -114,11 +154,32 @@ function RankChart({ points, lang, dict }: { points: RankingPoint[]; lang: Local
           </g>
         ))}
 
-        {/* Direct label on the latest point only. */}
-        <text x={last.x + 10} y={last.y} dy="0.32em" className="fill-white text-[12px] font-semibold">
+        {/* Direct labels on the start and latest points only: the rise story. */}
+        {coords.length > 1 && first.point.rank !== last.point.rank ? (
+          <motion.text
+            variants={pointVariants}
+            custom={0}
+            style={popOrigin}
+            x={first.x + 6}
+            y={first.y - 10}
+            textAnchor="start"
+            className="fill-slate-400 text-[10px] font-semibold"
+          >
+            #{first.point.rank}
+          </motion.text>
+        ) : null}
+        <motion.text
+          variants={pointVariants}
+          custom={1}
+          style={popOrigin}
+          x={last.x + 10}
+          y={last.y}
+          dy="0.32em"
+          className="fill-white text-[12px] font-semibold"
+        >
           #{last.point.rank}
-        </text>
-      </svg>
+        </motion.text>
+      </motion.svg>
 
       {active ? (
         <div

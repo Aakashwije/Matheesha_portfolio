@@ -1,5 +1,6 @@
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
+import TiltCard from "@/components/TiltCard";
 import Timeline from "@/components/Timeline";
 import { getEditableContent } from "@/lib/content";
 import { resolveLocale } from "@/lib/i18n/config";
@@ -90,20 +91,16 @@ export default async function Achievements({ params }) {
             </a>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            {achievementCards.map((card, index) => (
-              <MotionDiv
+            {achievementCards.map((card) => (
+              <TiltCard
                 key={card.title}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-lg shadow-black/30"
               >
                 <h3 className="text-xl font-semibold text-white">
                   {card.title}
                 </h3>
                 <p className="mt-2 text-sm text-slate-300">{card.detail}</p>
-              </MotionDiv>
+              </TiltCard>
             ))}
           </div>
         </Container>
